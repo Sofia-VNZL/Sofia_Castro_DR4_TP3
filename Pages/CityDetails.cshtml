@@ -1,0 +1,44 @@
+﻿@page "{name}"
+@model CityBreaks.Web.Pages.CityDetailsModel
+@{
+	ViewData["Title"] = "Detalhes da Cidade"; 
+}
+
+@if (Model.City != null)
+{
+    <h2>Cidade: @Model.City.Name</h2>
+    <p><strong>País:</strong> @Model.City.Country.CountryName</p>
+
+    <h3>Propriedades</h3>
+    <ul>
+        @foreach (var prop in Model.City.Properties)
+        {
+            <li>@prop.Name - @prop.PricePerNight.ToString("C")</li>
+        }
+    </ul>
+    <ul>
+        @foreach (var property in Model.City.Properties)
+        {
+            <li>
+                @property.Name - R$ @property.PricePerNight
+                <br />
+                <br />
+                <a asp-page="/EditProperty" asp-route-id="@property.Id" class="btn btn-secondary">
+                    Editar
+                </a>
+            </li>
+            <br />
+            <li>
+                @property.Name - @property.PricePerNight.ToString("C")
+                <form method="post" asp-page-handler="Delete" asp-route-id="@property.Id" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger ms-2">Excluir</button>
+                </form>
+            </li>
+        }
+    </ul>
+
+}
+else
+{
+    <h2>Cidade não encontrada</h2>
+}

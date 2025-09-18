@@ -1,0 +1,29 @@
+﻿@page
+@model CityBreaks.Web.Pages.FilterPropertiesModel
+@{
+    ViewData["Title"] = "Filtro";
+}
+
+<form method="get">
+    <input type="text" name="propertyName" placeholder="Nome da propriedade" />
+    <input type="text" name="cityName" placeholder="Cidade" />
+    <input type="number" name="minPrice" placeholder="Preço mínimo" step="0.01" />
+    <input type="number" name="maxPrice" placeholder="Preço máximo" step="0.01" />
+    <button type="submit">Filtrar</button>
+</form>
+
+@if (Model.Properties != null && Model.Properties.Any())
+{
+    <ul>
+        @foreach (var prop in Model.Properties)
+        {
+            <li>
+                <strong>@prop.Name</strong> - @prop.City.Name (@prop.City.Country.CountryName) - R$@prop.PricePerNight
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>Nenhuma propriedade encontrada com os filtros aplicados.</p>
+}

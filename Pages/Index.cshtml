@@ -1,0 +1,30 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Cidades e Propriedades";
+}
+
+<div>
+    <ul>
+        @foreach (var city in Model.Cities)
+        {
+            <br>
+            <li>
+                <h5><a asp-page="/CityDetails" asp-route-name="@city.Name"><strong>@city.Name</strong> (@city.Country.CountryName)</a></h5>
+                <br>
+                    @foreach (var property in city.Properties)
+                    {
+                    <p>@property.Name - @property.PricePerNight € / noite</p>
+
+                    <a class="btn btn-dark" asp-page="/CreateProperty">
+                        Cadastrar Nova Propriedade
+                    </a>
+                    }
+                
+
+            </li>
+            <br>
+            <hr>
+        }
+    </ul>
+</div>
